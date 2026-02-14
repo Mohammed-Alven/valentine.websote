@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Safaa ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(to top,#ff4e8a,#ff99c8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  text-align:center;
+}
+
+/* شاشة الدخول */
+.intro{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to top,#d63384,#ff80bf);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:10;
+  transition:1s;
+}
+
+.intro h1{
+  font-size:3em;
+  margin-bottom:20px;
+}
+
+.intro button{
+  padding:15px 40px;
+  font-size:1.2em;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  background:white;
+  color:#ff4e8a;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+.intro button:hover{
+  transform:scale(1.1);
+}
+
+/* رسالة */
+.message{
+  max-width:600px;
+  padding:30px;
+  background:rgba(255,255,255,0.2);
+  border-radius:20px;
+  backdrop-filter:blur(10px);
+  display:none;
+  animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(30px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+.message h2{
+  font-size:2em;
+  margin-bottom:15px;
+}
+
+.message p{
+  line-height:1.8;
+  font-size:1.1em;
+}
+
+/* أنيميشن القلوب */
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh); opacity:1;}
+  to{transform:translateY(-10vh); opacity:0;}
+}
+
+/* فراشات */
+.butterfly{
+  position:absolute;
+  font-size:25px;
+  animation:fly 12s linear infinite;
+}
+
+@keyframes fly{
+  0%{transform:translateX(-10vw);}
+  50%{transform:translateX(110vw);}
+  100%{transform:translateX(-10vw);}
+}
+
+/* ورود */
+.rose{
+  position:absolute;
+  font-size:22px;
+  animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-10vh);}
+}
+
+/* دباديب */
+.teddy{
+  position:absolute;
+  font-size:30px;
+  animation:bounce 4s infinite alternate;
+}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(20px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="intro" id="intro">
+  <h1>Happy Valentine's Day 💘</h1>
+  <button onclick="enterSite()">Enter</button>
+</div>
+
+<div class="message" id="message">
+  <h2>For My Beautiful Safaa ❤️</h2>
+  <p>
+    مهم عيد حب سعيد واخا يلاه تعارفنا بغيت نفرحك بهاد الهدية البسيطة ههه انا هكا طريقة ديالي فتعبير  
+    مهم كنتمنى تكوني ديما فرحانة كنتمنى نكون هذاك الدري اللي يعوضك او يفرحك او يكون ديما معاك راسم على وجهك الابتسامة او البهجة
+     كنشوف ان شاء الله معاك بزااف ديال الحوايج زوينين او صدقني يدك
+      اللي مديتي ليا ماغاديش نطلقها او الوقت غادي تبين ليك او حاجة اخير انا معاك فصعيبة قبل زوينة عممرك تحسي راكي وحدك حيث انا ديما كاين جنبك ❤️
+  </p>
+</div>
+
+<script>
+
+function enterSite(){
+  document.getElementById("intro").style.opacity="0";
+  setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("message").style.display="block";
+  },1000);
+
+  createHearts();
+  createButterflies();
+  createRoses();
+  createTeddies();
+}
+
+/* إنشاء قلوب */
+function createHearts(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  },300);
+}
+
+/* فراشات */
+function createButterflies(){
+  for(let i=0;i<5;i++){
+    let b=document.createElement("div");
+    b.className="butterfly";
+    b.innerHTML="🦋";
+    b.style.top=Math.random()*80+"vh";
+    document.body.appendChild(b);
+  }
+}
+
+/* ورود */
+function createRoses(){
+  setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),6000);
+  },800);
+}
+
+/* دباديب */
+function createTeddies(){
+  for(let i=0;i<3;i++){
+    let t=document.createElement("div");
+    t.className="teddy";
+    t.innerHTML="🧸";
+    t.style.left=(20+i*25)+"vw";
+    t.style.bottom="10vh";
+    document.body.appendChild(t);
+  }
+}
+
+</script>
+
+</body>
+</html>
